@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadro Colaborativo</title>
+    <style>
+        /* Estilo básico */
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+
+        /* Estilos da Paleta */
+        #paleta {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background-color: #333;
+            padding: 8px;
+            border-radius: 5px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .cor-btn {
+            width: 30px;
+            height: 30px;
+            border: 2px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* Cores */
+        #cor-vermelha { background-color: #E74C3C; }
+        #cor-verde { background-color: #2ECC71; }
+        #cor-azul { background-color: #3498DB; }
+        #cor-branca { background-color: #ECF0F1; }
+
+        /* Botão Borracha */
+        #borracha-btn {
+            width: 30px;
+            height: 30px;
+            border: 2px solid white;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #f0f0f0;
+            text-align: center;
+            line-height: 28px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        /* Botão Limpar */
+        #limpar-btn {
+            width: 30px;
+            height: 30px;
+            border: 2px solid white;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #f39c12;
+            text-align: center;
+            line-height: 28px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-left: 10px;
+        }
+
+        /* Container do Slider */
+        #container-slider {
+            display: flex;
+            align-items: center;
+            margin-left: 10px;
+        }
+        #container-slider label {
+            color: white;
+            font-size: 14px;
+            margin-right: 5px;
+        }
+        
+        /* --- ESTILO DOS BOTÕES UNDO/REDO --- */
+        .acao-btn {
+            width: 30px;
+            height: 30px;
+            border: 2px solid white;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #95a5a6; /* Cinza */
+            text-align: center;
+            line-height: 28px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div id="paleta">
+        <div class="cor-btn" id="cor-vermelha"></div>
+        <div class="cor-btn" id="cor-verde"></div>
+        <div class="cor-btn" id="cor-azul"></div>
+        <div class="cor-btn" id="cor-branca"></div>
+        <div id="borracha-btn">E</div>
+        <div id="limpar-btn">L</div>
+        
+        <div id="container-slider">
+            <label for="slider-espessura">T:</label>
+            <input type="range" id="slider-espessura" 
+                   min="2" max="50" value="4">
+        </div>
+        
+        <div class="acao-btn" id="undo-btn" style="margin-left: 10px;">&#8617;</div>
+        <div class="acao-btn" id="redo-btn">&#8618;</div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/sketch.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# Ignora a pasta de módulos do Node.js
+server/node_modules/
